@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 
 ## [Unreleased]
 
+### Added
+- `tactil_core::display`: an emulated six-dot braille display (fixed cell count, panning windows, text drawing of raised dots), `Cell::BLANK`, crate documentation as a library with doc-tests, and `tactil display CELLS TEXT` in the CLI. Eight-dot cells and translation are not included.
+
 ### Changed
 - CONTRIBUTING, CODE_OF_CONDUCT, SECURITY and CLEANROOM are now complete, single-language documents in all eight languages (they were bilingual English/Romanian).
 - README in English, Romanian, French, Italian, Spanish, Portuguese, German and Hungarian: new “Planned scope” section (derived from `docs/issues/`) and ISO dates.

@@ -1,6 +1,43 @@
-//! TACTIL core: six-dot braille cells and the BRF (North American braille ASCII) mapping.
+//! TACTIL core: six-dot braille cells, the BRF (North American braille ASCII) mapping and an
+//! emulated braille display.
 //!
 //! Basis: Unicode block U+2800 (dot n = bit n-1) and the public braille-ASCII table.
+//! The crate uses only `std`.
+//!
+//! # Use as a library
+//!
+//! ```
+//! use tactil_core::{brf_to_unicode, unicode_to_brf, Cell};
+//!
+//! // BRF text to Unicode braille and back
+//! assert_eq!(brf_to_unicode("ABC"), "⠁⠃⠉");
+//! assert_eq!(unicode_to_brf("⠁⠃⠉"), "ABC");
+//!
+//! // one cell from its dot numbers
+//! let k = Cell::from_dots(&[1, 3]).unwrap();
+//! assert_eq!((k.to_unicode(), k.to_brf()), ('⠅', 'K'));
+//! ```
+//!
+//! # Trying braille output on a screen
+//!
+//! The [`display`] module emulates a display with a fixed number of cells, pans through the
+//! text and draws the raised dots as text:
+//!
+//! ```
+//! use tactil_core::display::{cells_from_unicode, EmulatedDisplay};
+//!
+//! let display = EmulatedDisplay::new(20).unwrap();
+//! let text = cells_from_unicode(&tactil_core::brf_to_unicode("HELLO")).unwrap();
+//! for window in display.windows(&text) {
+//!     println!("{}", display.render_dots(&window));
+//! }
+//! ```
+//!
+//! Only six-dot cells exist so far; text-to-braille translation is not part of this crate.
+
+#![warn(missing_docs)]
+
+pub mod display;
 
 /// BRF character for each of the 64 six-dot cells; the index is the dot bit-set (dot 1 = 1 … dot 6 = 32).
 const BRF: &str = " A1B'K2L@CIF/MSP\"E3H9O6R^DJG>NTQ,*5<-U8V.%[$+X!&;:4\\0Z7(_?W]#Y)=";
@@ -10,6 +47,9 @@ const BRF: &str = " A1B'K2L@CIF/MSP\"E3H9O6R^DJG>NTQ,*5<-U8V.%[$+X!&;:4\\0Z7(_?W
 pub struct Cell(u8);
 
 impl Cell {
+    /// The blank cell (no raised dot, U+2800).
+    pub const BLANK: Cell = Cell(0);
+
     /// From a bit-set (dot 1 = bit 0 … dot 6 = bit 5); `None` above 63.
     pub fn from_bits(bits: u8) -> Option<Cell> {
         (bits < 64).then_some(Cell(bits))
@@ -27,6 +67,7 @@ impl Cell {
         Some(Cell(bits))
     }
 
+    /// The dot bit-set (dot 1 = bit 0 … dot 6 = bit 5).
     pub fn bits(self) -> u8 {
         self.0
     }
