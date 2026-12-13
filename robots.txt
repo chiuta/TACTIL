@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tactil.chiuta.ro/sitemap.xml
