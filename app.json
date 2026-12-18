@@ -1,8 +1,66 @@
 {
-  "name": "tactil",
+  "schema": 1,
   "slug": "tactil",
+  "name": "TACTIL — Tactile output layer: braille formats (BRF, Unicode), displays, embossers, touch-screen vibration; uses louis-rs for translation",
   "version": "0.1.0-alpha.1",
   "updated": "2026-11-22",
-  "repository": "https://github.com/chiuta/tactil",
-  "url": "https://tactil.chiuta.ro/"
+  "description": "Tactile output layer: braille formats (BRF, Unicode), displays, embossers, touch-screen vibration; uses louis-rs for translation",
+  "egress": [],
+  "permissions": [
+    "clipboard",
+    "localStorage"
+  ],
+  "storageKeys": [],
+  "sizeBytes": 247946,
+  "sha256": "4c02ed40aa111ed98232960fcbf0f4410a661f63be2fc6792809c0d5276dd6f8",
+  "csp": {
+    "present": true,
+    "directives": {
+      "default-src": "'none'",
+      "script-src": "sha256×4",
+      "style-src": "sha256×2",
+      "img-src": "data:",
+      "base-uri": "'none'",
+      "form-action": "'none'",
+      "upgrade-insecure-requests": "''"
+    },
+    "scriptInline": "hash",
+    "connect": "'none'"
+  },
+  "features": {
+    "export": false,
+    "import": false,
+    "i18n": [
+      "ro",
+      "en",
+      "fr",
+      "it",
+      "es",
+      "pt",
+      "hu",
+      "de"
+    ],
+    "pwa": {
+      "manifest": false,
+      "serviceWorker": false
+    },
+    "modules": [
+      "core",
+      "store",
+      "view",
+      "a11y",
+      "share"
+    ]
+  },
+  "kit": {
+    "version": "1.8.3",
+    "modules": [
+      "core",
+      "store",
+      "view",
+      "a11y",
+      "share"
+    ]
+  },
+  "selfSerializing": false
 }
