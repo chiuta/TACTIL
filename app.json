@@ -11,8 +11,8 @@
     "localStorage"
   ],
   "storageKeys": [],
-  "sizeBytes": 247946,
-  "sha256": "90a1ef2d0547bc12deb2373794e26f8f8dd5c1cfb5a9afb495cd489261df1d3b",
+  "sizeBytes": 279975,
+  "sha256": "cab98cc7b9a69614b71f78bb33620c8f9b8d67b9778b7445ff5b9082e4979941",
   "csp": {
     "present": true,
     "directives": {
@@ -49,7 +49,8 @@
       "store",
       "view",
       "a11y",
-      "share"
+      "share",
+      "quality"
     ]
   },
   "kit": {
@@ -59,8 +60,20 @@
       "store",
       "view",
       "a11y",
-      "share"
+      "share",
+      "quality"
     ]
   },
-  "selfSerializing": false
+  "selfSerializing": false,
+  "quality": {
+    "scores": {
+      "perf": 97,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 92
+    },
+    "date": "2026-12-18",
+    "tool": "Lighthouse 12.8.2",
+    "note": "emulare mobil, rețea 4G încetinită, server local fără compresie"
+  }
 }
