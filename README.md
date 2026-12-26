@@ -2,7 +2,7 @@
 
 **English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый язык](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh.md)
 
-Version: 0.1.0-alpha.1 · Last updated: 2026-11-22
+Version: 0.1.0-alpha.2 · Last updated: 2026-12-26
 
 🌐 https://tactil.chiuta.ro
 
@@ -26,6 +26,8 @@ None of this is implemented yet: each item is an open task in `docs/issues/`.
 cargo test --workspace
 cargo run -p tactil-cli -- brf ABC
 ```
+
+`tactil check-update` asks `api.github.com` whether a newer version exists. It runs only when you type it, downloads and installs nothing, and uses the system `curl`; GitHub sees your IP address.
 
 ## Contribute
 
